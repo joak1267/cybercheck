@@ -83,6 +83,29 @@ export default function AssetsPage() {
 
   // Delete Confirm Dialog states
   const [deleteTargetId, setDeleteTargetId] = useState<string | null>(null);
+  const [verifyingAssetId, setVerifyingAssetId] = useState<string | null>(null);
+
+  const handleVerifyDns = async (assetId: string, domain: string) => {
+    setVerifyingAssetId(assetId);
+    try {
+      const res = await fetch(`/api/assets/${assetId}/verify`, { method: "POST" });
+      const data = await res.json();
+      if (res.ok && data.verified) {
+        success("Dominio verificado vía DNS TXT", `${domain} autorizado correctamente.`);
+      } else {
+        info(
+          "Registro DNS TXT pendiente",
+          data.expectedRecord
+            ? `Agregá el registro TXT: ${data.expectedRecord}`
+            : data.reason || data.error || "No se encontró el registro TXT todavía."
+        );
+      }
+    } catch {
+      info("Error de verificación", `No se pudo consultar el DNS TXT de ${domain}.`);
+    } finally {
+      setVerifyingAssetId(null);
+    }
+  };
 
   // Filtered assets
   const filteredAssets = assets.filter((asset) => {
@@ -330,6 +353,16 @@ export default function AssetsPage() {
 
                   <TableCell className="text-right">
                     <div className="flex items-center justify-end gap-2">
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => handleVerifyDns(asset.id, asset.domain)}
+                        disabled={verifyingAssetId === asset.id}
+                        title="Verificar propiedad vía DNS TXT"
+                        aria-label={`Verificar DNS TXT de ${asset.domain}`}
+                      >
+                        <ShieldCheck className={`h-3.5 w-3.5 text-emerald-400 ${verifyingAssetId === asset.id ? "animate-pulse" : ""}`} />
+                      </Button>
                       <Button
                         variant="ghost"
                         size="sm"
