@@ -1,0 +1,151 @@
+// Prisma Schema for CYBERCHECK Multi-Tenant Defensive Cybersecurity Platform
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String           @id @default(uuid())
+  email        String           @unique
+  passwordHash String
+  name         String
+  systemRole   String           @default("USER") // USER, SYSTEM_ADMIN
+  memberships  UserMembership[]
+  auditLogs    AuditLog[]
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+}
+
+model Organization {
+  id           String           @id @default(uuid())
+  name         String
+  slug         String           @unique
+  plan         String           @default("FREE") // FREE, PRO, BUSINESS, ENTERPRISE
+  maxDomains   Int              @default(1)
+  memberships  UserMembership[]
+  assets       Asset[]
+  incidents    Incident[]
+  auditLogs    AuditLog[]
+  phishingScans PhishingAnalysis[]
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+}
+
+model UserMembership {
+  id             String       @id @default(uuid())
+  userId         String
+  organizationId String
+  role           String       @default("VIEWER") // OWNER, ADMIN, SECURITY_ANALYST, VIEWER
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdAt      DateTime     @default(now())
+
+  @@unique([userId, organizationId])
+}
+
+model Asset {
+  id                 String       @id @default(uuid())
+  organizationId     String
+  domain             String
+  verified           Boolean      @default(false)
+  verificationToken  String       @default(uuid())
+  verificationMethod String       @default("TXT") // TXT, META_TAG, DNS_CNAME
+  lastScannedAt      DateTime?
+  status             String       @default("ACTIVE") // ACTIVE, PAUSED
+  organization       Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  scans              Scan[]
+  subdomains         Subdomain[]
+  createdAt          DateTime     @default(now())
+  updatedAt          DateTime     @updatedAt
+
+  @@unique([organizationId, domain])
+}
+
+model Subdomain {
+  id               String   @id @default(uuid())
+  assetId          String
+  subdomain        String
+  ipAddress        String?
+  status           String   @default("ACTIVE")
+  servicesDetected String?  // JSON string of discovered open ports/services
+  asset            Asset    @relation(fields: [assetId], references: [id], onDelete: Cascade)
+  lastSeenAt       DateTime @default(now())
+
+  @@unique([assetId, subdomain])
+}
+
+model Scan {
+  id          String    @id @default(uuid())
+  assetId     String
+  status      String    @default("PENDING") // PENDING, RUNNING, COMPLETED, FAILED
+  score       Int       @default(100)
+  triggerType String    @default("MANUAL") // MANUAL, SCHEDULED
+  durationMs  Int       @default(0)
+  findings    Finding[]
+  asset       Asset     @relation(fields: [assetId], references: [id], onDelete: Cascade)
+  createdAt   DateTime  @default(now())
+}
+
+model Finding {
+  id             String   @id @default(uuid())
+  scanId         String
+  category       String   // EMAIL_SECURITY, SSL_TLS, SECURITY_HEADERS, EXPOSURE, DNS, REPUTATION
+  severity       String   // CRITICAL, HIGH, MEDIUM, LOW, INFO
+  code           String   // e.g. DMARC_MISSING, TLS_OBSOLETE, DB_PORT_OPEN
+  title          String
+  humanSummary   String   // ¿Qué pasa?
+  businessImpact String   // ¿Por qué importa?
+  riskDetails    String   // ¿Qué riesgo existe?
+  remediation    String   // ¿Cómo lo corrijo?
+  priority       String   // Inmediata, 24h, 7 días, Recomendado
+  technicalData  String?  // Raw evidence in JSON format
+  providerGuides String?  // Step-by-step guides for Cloudflare, Google, Microsoft, cPanel in JSON
+  scoreDeduction Int      @default(0)
+  resolved       Boolean  @default(false)
+  scan           Scan     @relation(fields: [scanId], references: [id], onDelete: Cascade)
+  createdAt      DateTime @default(now())
+}
+
+model Incident {
+  id                String       @id @default(uuid())
+  organizationId    String
+  title             String
+  playbookType      String       // ACCOUNT_TAKEOVER, PHISHING_ATTACK, WEBSITE_TAMPERING, CREDENTIAL_LEAK, RANSOMWARE_SUSPECTED, SUSPICIOUS_ACTIVITY
+  status            String       @default("OPEN") // OPEN, CONTAINED, RESOLVED
+  currentPhase      String       @default("PREVENTION") // PREVENTION, DETECTION, RESPONSE, RECOVERY
+  checklistProgress String       // JSON string of step IDs and completed booleans
+  notes             String?
+  organization      Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+}
+
+model PhishingAnalysis {
+  id                String       @id @default(uuid())
+  organizationId    String
+  rawSnippetPreview String
+  riskScore         Int          // 0 to 100
+  riskLevel         String       // LOW, MEDIUM, HIGH, CRITICAL
+  summaryExplanation String
+  findingsJson      String       // JSON string of detected threats (suspicious URLs, urgency phrases, etc.)
+  organization      Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdAt         DateTime     @default(now())
+}
+
+model AuditLog {
+  id             String       @id @default(uuid())
+  organizationId String
+  userId         String?
+  action         String       // USER_LOGIN, SCAN_TRIGGERED, ASSET_ADDED, INCIDENT_UPDATED
+  ipAddress      String?
+  userAgent      String?
+  details        String?      // JSON string of context
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user           User?        @relation(fields: [userId], references: [id], onDelete: SetNull)
+  createdAt      DateTime     @default(now())
+}

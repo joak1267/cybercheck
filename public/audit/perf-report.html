@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CYBERCHECK Web Performance Audit Report</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: #030712;
+      color: #f1f5f9;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      padding: 32px 16px;
+      line-height: 1.5;
+    }
+    .container { max-width: 1040px; margin: 0 auto; }
+    .surface-card {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 20px 40px -15px rgba(0, 0, 0, 0.7);
+    }
+    .grid { display: grid; gap: 16px; }
+    @media (min-width: 768px) {
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    }
+    .badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 9999px; font-size: 11px; font-family: monospace; }
+    .dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+    .btn {
+      padding: 8px 16px; border-radius: 8px; font-weight: 600; font-size: 12px; cursor: pointer;
+      background: linear-gradient(135deg, #06b6d4, #0ea5e9); color: #020617; border: none;
+      text-decoration: none; display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-white/[0.08] pb-6">
+      <div>
+        <div class="badge bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 mb-2">
+          <span class="dot bg-cyan-400"></span> ENGINE DE AUDITORÍA & OPTIMIZACIÓN WEB
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white">Informe Técnico de Rendimiento</h1>
+        <p class="text-xs text-slate-400 mt-1">Ruta auditada: <strong class="text-cyan-300 font-mono">/</strong> • Generado: 12/9/2026, 13:39:09</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="/" class="btn">Volver a CYBERCHECK</a>
+      </div>
+    </header>
+
+    
+
+    <!-- Hero Score Summary -->
+    <div class="surface-card rounded-3xl p-6 sm:p-8 mb-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-6">
+        <div style="width: 104px; height: 104px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 4px solid #10b981; box-shadow: 0 0 30px -5px #10b98180; background: #070d1a;">
+          <span style="font-size: 32px; font-weight: 900; color: #fff; line-height: 1;">97</span>
+          <span style="font-size: 10px; font-family: monospace; color: #94a3b8;">DE 100</span>
+        </div>
+        <div>
+          <div class="text-xs font-mono uppercase tracking-wider text-slate-400">Grado de Optimización Global</div>
+          <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">Calificación: <span style="color: #10b981;">A+</span></h2>
+          <p class="text-xs text-slate-300 mt-1 max-w-md">
+            La página cumple con altos estándares de velocidad, SEO técnico, seguridad HTTP y bajo peso de red.
+          </p>
+        </div>
+      </div>
+      <div class="text-right sm:border-l sm:border-white/[0.08] sm:pl-8">
+        <div class="text-[11px] font-mono text-slate-400 uppercase">Estado General</div>
+        <div class="text-lg font-extrabold text-emerald-400 mt-0.5">100% Listo para Producción</div>
+        <div class="text-xs text-slate-500 font-mono mt-1">Zero-Trust & SSRF Protegido</div>
+      </div>
+    </div>
+
+    <!-- 4 Key Diagnostic Metrics -->
+    <div class="grid grid-4 mb-8">
+      <div class="surface-card p-4 rounded-2xl">
+        <div class="text-[11px] font-mono text-slate-400 uppercase">Latencia TTFB</div>
+        <div class="text-2xl font-black text-white mt-1">57 <span class="text-xs font-mono font-normal text-slate-400">ms</span></div>
+        <div class="text-[11px] text-emerald-400 mt-1">✓ Excelente respuesta</div>
+      </div>
+      <div class="surface-card p-4 rounded-2xl">
+        <div class="text-[11px] font-mono text-slate-400 uppercase">Peso HTML (Gzip)</div>
+        <div class="text-2xl font-black text-white mt-1">25.7 <span class="text-xs font-mono font-normal text-slate-400">KB</span></div>
+        <div class="text-[11px] text-slate-400 mt-1">136.9 KB sin comprimir</div>
+      </div>
+      <div class="surface-card p-4 rounded-2xl">
+        <div class="text-[11px] font-mono text-slate-400 uppercase">Nodos del DOM</div>
+        <div class="text-2xl font-black text-white mt-1">1119</div>
+        <div class="text-[11px] text-emerald-400 mt-1">✓ Estructura ágil</div>
+      </div>
+      <div class="surface-card p-4 rounded-2xl">
+        <div class="text-[11px] font-mono text-slate-400 uppercase">Estilos CSS</div>
+        <div class="text-2xl font-black text-white mt-1">1 <span class="text-xs font-mono font-normal text-slate-400">links</span></div>
+        <div class="text-[11px] text-cyan-400 mt-1">Tailwind CSS 3.4</div>
+      </div>
+    </div>
+
+    <!-- Breakdown Details -->
+    <div class="grid grid-2">
+      <!-- Passed Column -->
+      <div class="surface-card p-6 rounded-3xl">
+        <h3 class="text-sm font-bold uppercase font-mono tracking-wider text-emerald-400 mb-4 flex items-center justify-between">
+          <span>Pruebas Superadas con Éxito</span>
+          <span class="text-xs font-mono px-2 py-0.5 rounded bg-emerald-500/10">9</span>
+        </h3>
+        <div>
+    <div class="card p-4 rounded-xl border border-white/[0.06] bg-slate-900/40 mb-3">
+      <div class="flex items-center justify-between mb-1">
+        <span class="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold flex items-center gap-2">
+          <span class="dot bg-emerald-400"></span> Velocidad & TTFB
+        </span>
+        <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 font-bold">PASÓ</span>
+      </div>
+      <div class="text-sm font-semibold text-slate-100">Tiempo hasta el primer byte (TTFB) óptimo</div>
+      <div class="text-xs text-slate-400 mt-1">TTFB de 57ms (meta: < 300ms). Servidor responde con latencia ultrabaja.</div>
+    </div>
+    <div class="card p-4 rounded-xl border border-white/[0.06] bg-slate-900/40 mb-3">
+      <div class="flex items-center justify-between mb-1">
+        <span class="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold flex items-center gap-2">
+          <span class="dot bg-emerald-400"></span> Carga de Red
+        </span>
+        <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 font-bold">PASÓ</span>
+      </div>
+      <div class="text-sm font-semibold text-slate-100">Peso comprimido del HTML muy ligero</div>
+      <div class="text-xs text-slate-400 mt-1">HTML comprimido: 25.7 KB (Sin comprimir: 136.9 KB). Excelente para First Contentful Paint (FCP).</div>
+    </div>
+    <div class="card p-4 rounded-xl border border-white/[0.06] bg-slate-900/40 mb-3">
+      <div class="flex items-center justify-between mb-1">
+        <span class="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold flex items-center gap-2">
+          <span class="dot bg-emerald-400"></span> Complejidad DOM
+        </span>
+        <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 font-bold">PASÓ</span>
+      </div>
+      <div class="text-sm font-semibold text-slate-100">Árbol DOM eficiente para rendering</div>
+      <div class="text-xs text-slate-400 mt-1">Total de nodos analizados: 1119 (Límite recomendado por Google: 1400 nodos).</div>
+    </div>
+    <div class="card p-4 rounded-xl border border-white/[0.06] bg-slate-900/40 mb-3">
+      <div class="flex items-center justify-between mb-1">
+        <span class="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold flex items-center gap-2">
+          <span class="dot bg-emerald-400"></span> CSS & Chunks
+        </span>
+        <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 font-bold">PASÓ</span>
+      </div>
+      <div class="text-sm font-semibold text-slate-100">Hojas de estilo CSS enlazadas</div>
+      <div class="text-xs text-slate-400 mt-1">Se detectaron 1 enlaces CSS optimizados con carga no bloqueante.</div>
+    </div>
+    <div class="card p-4 rounded-xl border border-white/[0.06] bg-slate-900/40 mb-3">
+      <div class="flex items-center justify-between mb-1">
+        <span class="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold flex items-center gap-2">
+          <span class="dot bg-emerald-400"></span> Imágenes & CLS
+        </span>
+        <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 font-bold">PASÓ</span>
+      </div>
+      <div class="text-sm font-semibold text-slate-100">Uso moderno de iconos vectoriales SVG nativos</div>
+      <div class="text-xs text-slate-400 mt-1">La interfaz utiliza isotipos y gráficos vectoriales inline limpios sin layout shift acumulado (CLS = 0).</div>
+    </div>
+    <div class="card p-4 rounded-xl border border-white/[0.06] bg-slate-900/40 mb-3">
+      <div class="flex items-center justify-between mb-1">
+        <span class="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold flex items-center gap-2">
+          <span class="dot bg-emerald-400"></span> SEO Técnico
+        </span>
+        <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 font-bold">PASÓ</span>
+      </div>
+      <div class="text-sm font-semibold text-slate-100">Título meta optimizado (62 caracteres)</div>
+      <div class="text-xs text-slate-400 mt-1">Título: "CYBERCHECK | Plataforma Defensiva de Ciberseguridad para PyMEs"</div>
+    </div>
+    <div class="card p-4 rounded-xl border border-white/[0.06] bg-slate-900/40 mb-3">
+      <div class="flex items-center justify-between mb-1">
+        <span class="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold flex items-center gap-2">
+          <span class="dot bg-emerald-400"></span> SEO Técnico
+        </span>
+        <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 font-bold">PASÓ</span>
+      </div>
+      <div class="text-sm font-semibold text-slate-100">Meta Descripción con longitud ideal (110 caracteres)</div>
+      <div class="text-xs text-slate-400 mt-1">Snippet: "Conocé el nivel de seguridad de tu negocio y descubrí qué tenés que corregir ant..."</div>
+    </div>
+    <div class="card p-4 rounded-xl border border-white/[0.06] bg-slate-900/40 mb-3">
+      <div class="flex items-center justify-between mb-1">
+        <span class="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold flex items-center gap-2">
+          <span class="dot bg-emerald-400"></span> SEO & Mobile
+        </span>
+        <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 font-bold">PASÓ</span>
+      </div>
+      <div class="text-sm font-semibold text-slate-100">Viewport responsive para dispositivos móviles</div>
+      <div class="text-xs text-slate-400 mt-1">Etiqueta viewport configurada correctamente (width=device-width, initial-scale=1).</div>
+    </div>
+    <div class="card p-4 rounded-xl border border-white/[0.06] bg-slate-900/40 mb-3">
+      <div class="flex items-center justify-between mb-1">
+        <span class="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold flex items-center gap-2">
+          <span class="dot bg-emerald-400"></span> Seguridad Perimetral HTTP
+        </span>
+        <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 font-bold">PASÓ</span>
+      </div>
+      <div class="text-sm font-semibold text-slate-100">Cabeceras de protección activa (5/5)</div>
+      <div class="text-xs text-slate-400 mt-1">HSTS, Anti-Clickjacking, Anti-MIME Sniffing y Referrer-Policy aplicados rigurosamente.</div>
+    </div></div>
+      </div>
+
+      <!-- Issues / Optimizations Column -->
+      <div class="surface-card p-6 rounded-3xl">
+        <h3 class="text-sm font-bold uppercase font-mono tracking-wider text-rose-400 mb-4 flex items-center justify-between">
+          <span>Oportunidades de Optimización</span>
+          <span class="text-xs font-mono px-2 py-0.5 rounded bg-rose-500/10">1</span>
+        </h3>
+        <div>
+    <div class="card p-4 rounded-xl border border-rose-500/30 bg-rose-950/20 mb-3">
+      <div class="flex items-center justify-between mb-1">
+        <span class="text-xs font-mono uppercase tracking-wider text-rose-400 font-semibold flex items-center gap-2">
+          <span class="dot bg-rose-400"></span> SEO Social (OpenGraph)
+        </span>
+        <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/30 font-bold uppercase">low</span>
+      </div>
+      <div class="text-sm font-bold text-white">Optimización de previews sociales incompleta</div>
+      <div class="text-xs text-slate-300 mt-1">Faltan etiquetas específicas de OpenGraph (og:image, twitter:card) para vistas previas ricas en mensajería.</div>
+      <div class="mt-2.5 p-2 rounded-lg bg-slate-950/80 border border-slate-800 text-xs font-mono text-cyan-300">
+        <span class="text-slate-500">Solución recomendada:</span> Configurar openGraph y twitter en layout.tsx.
+      </div>
+    </div></div>
+      </div>
+    </div>
+
+    <!-- Footer note -->
+    <footer class="mt-12 text-center text-xs font-mono text-slate-500">
+      CYBERCHECK Automated Web Performance Optimization Framework • 2026
+    </footer>
+  </div>
+</body>
+</html>

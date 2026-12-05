@@ -1,0 +1,45 @@
+{
+  "name": "cybercheck",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CYBERCHECK - Plataforma SaaS de ciberseguridad defensiva y postura de riesgo para PyMEs",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "prisma:generate": "prisma generate",
+    "prisma:push": "prisma db push",
+    "prisma:seed": "node prisma/seed.js",
+    "test": "vitest run",
+    "audit:desktop": "node scripts/capture-screen.js --route=/ --mode=desktop --name=landing_desktop",
+    "audit:mobile": "node scripts/capture-screen.js --route=/ --mode=mobile --name=landing_mobile",
+    "audit:full": "node scripts/capture-screen.js --route=/ --mode=full --name=landing_full",
+    "audit:dashboard": "node scripts/capture-screen.js --route=/dashboard --mode=desktop --name=dashboard_desktop",
+    "optimize": "node scripts/web-optimizer.js --route=/ --report",
+    "optimize:fix": "node scripts/web-optimizer.js --route=/ --fix --report"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.22.0",
+    "bcryptjs": "^2.4.3",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.468.0",
+    "next": "15.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwind-merge": "^2.5.5",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "^22.10.1",
+    "@types/react": "^19.0.1",
+    "@types/react-dom": "^19.0.1",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "prisma": "^5.22.0",
+    "tailwindcss": "^3.4.16",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

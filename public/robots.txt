@@ -1,0 +1,9 @@
+# CYBERCHECK Automated Robots Directive
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /dashboard/
+Disallow: /settings/
+Disallow: /auth/first-scan
+
+Sitemap: http://localhost:3000/sitemap.xml
