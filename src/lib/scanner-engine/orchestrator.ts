@@ -4,6 +4,7 @@ import { scanSslTls, SslScanResult } from "./ssl-scanner";
 import { scanHttpHeaders, HeaderScanResult } from "./headers-scanner";
 import { scanPublicPorts, PortScanResult } from "./port-scanner";
 import { scanSubdomains, SubdomainDiscoveryResult } from "./subdomain-scanner";
+import { scanSensitiveExposures, ExposureScanResult } from "./exposure-scanner";
 
 export interface AggregatedScanOutput {
   targetDomain: string;
@@ -15,6 +16,7 @@ export interface AggregatedScanOutput {
   headers: HeaderScanResult;
   ports: PortScanResult;
   subdomains: SubdomainDiscoveryResult;
+  exposures: ExposureScanResult;
   collectedIssues: Array<{
     category: "EMAIL_SECURITY" | "SSL_TLS" | "SECURITY_HEADERS" | "EXPOSURE" | "DNS" | "REPUTATION";
     code: string;
@@ -37,7 +39,7 @@ export async function executeDefensiveScan(rawDomain: string): Promise<Aggregate
   const ipAddress = validation.resolvedIp;
 
   // 2. Run scanners concurrently with controlled timeouts
-  const [dnsResult, sslResult, headersResult, portsResult, subdomainsResult] = await Promise.all([
+  const [dnsResult, sslResult, headersResult, portsResult, subdomainsResult, exposuresResult] = await Promise.all([
     scanDnsAndEmailSecurity(cleanDomain).catch((err) => ({
       hasMx: false,
       mxRecords: [],
@@ -98,6 +100,12 @@ export async function executeDefensiveScan(rawDomain: string): Promise<Aggregate
       ],
     })),
     scanSubdomains(cleanDomain).catch(() => ({ discovered: [] })),
+    scanSensitiveExposures(cleanDomain).catch(() => ({
+      envExposed: false,
+      gitExposed: false,
+      hasSecurityTxt: false,
+      issues: [],
+    })),
   ]);
 
   // 3. Aggregate all collected issues with categorized tagging
@@ -131,6 +139,13 @@ export async function executeDefensiveScan(rawDomain: string): Promise<Aggregate
     });
   }
 
+  for (const issue of exposuresResult.issues) {
+    collectedIssues.push({
+      category: "EXPOSURE",
+      ...issue,
+    });
+  }
+
   const durationMs = Date.now() - startTime;
 
   return {
@@ -143,6 +158,7 @@ export async function executeDefensiveScan(rawDomain: string): Promise<Aggregate
     headers: headersResult,
     ports: portsResult,
     subdomains: subdomainsResult,
+    exposures: exposuresResult,
     collectedIssues,
   };
 }
